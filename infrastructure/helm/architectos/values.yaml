@@ -1,0 +1,24 @@
+image:
+  registry: ghcr.io/your-org
+  pullPolicy: IfNotPresent
+
+frontend:
+  replicas: 2
+  image: architectos-frontend
+
+backendApi:
+  replicas: 3
+  image: architectos-backend-api
+
+backendAi:
+  replicas: 2
+  image: architectos-backend-ai
+
+backendSimulation:
+  replicas: 3
+  image: architectos-backend-simulation
+
+ingress:
+  enabled: true
+  host: architectos.local
+  apiHost: api.architectos.local

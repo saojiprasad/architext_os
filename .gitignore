@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+build
+coverage
+.turbo
+.env
+.env.local
+.venv
+__pycache__
+*.pyc
+*.exe
+*.test
+vendor
+.DS_Store
+docker-data

@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "architectos-api"
+    static_configs:
+      - targets: ["backend-api:4000"]
+
+  - job_name: "architectos-simulation"
+    static_configs:
+      - targets: ["backend-simulation:7070"]
+
+  - job_name: "architectos-ai"
+    static_configs:
+      - targets: ["backend-ai:8000"]

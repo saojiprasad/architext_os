@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-simulation
+  namespace: architectos
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: backend-simulation
+  template:
+    metadata:
+      labels:
+        app: backend-simulation
+    spec:
+      containers:
+        - name: backend-simulation
+          image: ghcr.io/your-org/architectos-backend-simulation:latest
+          ports:
+            - containerPort: 7070
+          env:
+            - name: SIMULATION_HTTP_PORT
+              value: "7070"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-simulation
+  namespace: architectos
+spec:
+  selector:
+    app: backend-simulation
+  ports:
+    - port: 7070
+      targetPort: 7070

@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-frontend
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-frontend
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.image.registry }}/{{ .Values.frontend.image }}:latest"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend-api
+spec:
+  replicas: {{ .Values.backendApi.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-backend-api
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-backend-api
+    spec:
+      containers:
+        - name: backend-api
+          image: "{{ .Values.image.registry }}/{{ .Values.backendApi.image }}:latest"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 4000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend-ai
+spec:
+  replicas: {{ .Values.backendAi.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-backend-ai
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-backend-ai
+    spec:
+      containers:
+        - name: backend-ai
+          image: "{{ .Values.image.registry }}/{{ .Values.backendAi.image }}:latest"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-backend-simulation
+spec:
+  replicas: {{ .Values.backendSimulation.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-backend-simulation
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-backend-simulation
+    spec:
+      containers:
+        - name: backend-simulation
+          image: "{{ .Values.image.registry }}/{{ .Values.backendSimulation.image }}:latest"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 7070
